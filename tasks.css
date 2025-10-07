@@ -1,0 +1,19 @@
+table { 
+  border-collapse: collapse; 
+  width: 60%; 
+  margin: 20px auto; 
+}
+th, td { 
+  border: 1px solid black; 
+  padding: 8px; 
+  text-align: center;
+}
+
+th { 
+  background: plum; 
+}
+button { 
+  padding: 5px 10px; 
+  margin: 2px;
+  background-color: palevioletred; 
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List</title>
+  <link rel="stylesheet" href="tasks.css">
+</head>
+<body>
+  <h1 style="text-align:center;">Ma To Do List</h1>
+  <button onclick="addTask()" style="display: block; margin: 20px auto; padding: 10px 20px; background-color: lightgreen;">Ajouter une tâche</button>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tâche</th>
+        <th>Etat</th>
+        <th>Editer</th>
+        <th>Supprimer</th>
+      </tr>
+    </thead>
+    <tbody id="taskTable"></tbody>
+  </table>
+
+  <script>
+    tasks = [
+      {id:1, name:"Task 1", Taskstatus:"Pending"},
+      {id:2, name:"Task 2", Taskstatus:"Done"},
+    ];
+
+    function renderTasks() {
+      const tableBody = document.getElementById("taskTable");
+      tableBody.innerHTML = ""; 
+      tasks.forEach(task => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${task.id}</td>
+          <td>${task.name}</td>
+          <td>${task.Taskstatus}</td>
+          <td><button onclick="editTask(${task.id})">éditer</button></td>
+          <td><button onclick="deleteTask(${task.id})">supprimer</button></td>
+
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+    function afficherTaches() {
+      renderTasks();
+    }
+
+
+
+
+
+
+
+
+
+
+    function editTask(id) {
+  const task = tasks.find(t => t.id === id);
+
+  const formHtml = `
+    <div id="editForm" style="margin:20px; padding:10px; border:1px solid black; width:250px;">
+      <h3>Modifier la tâche</h3>
+      <label>Nom :</label><br>
+      <input type="text" id="editName" value="${task.name}" style="width:100%;"><br><br>
+      <label>Statut :</label><br>
+      <select id="editStatus" style="width:100%;">
+        <option value="Pending" ${task.Taskstatus === "Pending" ? "selected" : ""}>Pending</option>
+        <option value="Done" ${task.Taskstatus === "Done" ? "selected" : ""}>Done</option>
+      </select><br><br>
+      <button id="saveTask">Enregistrer</button>
+      <button id="cancelTask">Annuler</button>
+    </div>
+  `;
+
+  const oldForm = document.getElementById("editForm");
+  if (oldForm) oldForm.remove();
+
+  document.body.insertAdjacentHTML("beforeend", formHtml);
+
+  document.getElementById("saveTask").onclick = () => {
+    task.name = document.getElementById("editName").value;
+    task.Taskstatus = document.getElementById("editStatus").value;
+    document.getElementById("editForm").remove();
+    renderTasks();
+  };
+
+  document.getElementById("cancelTask").onclick = () => {
+    document.getElementById("editForm").remove();
+  };
+}
+
+function addTask() {
+  const formHtml = `
+    <div id="addForm" style="margin:20px; padding:10px; border:1px solid black; width:250px;">
+      <h3>Nouvelle tâche</h3>
+      <label>Nom :</label><br>
+      <input type="text" id="newName" placeholder="Nom de la tâche" style="width:100%;"><br><br>
+      <label>Statut :</label><br>
+      <select id="newStatus" style="width:100%;">
+        <option value="Pending">Pending</option>
+        <option value="Done">Done</option>
+      </select><br><br>
+      <button id="createTask">Ajouter</button>
+      <button id="cancelAdd">Annuler</button>
+    </div>
+  `;
+
+  const oldForm = document.getElementById("addForm");
+  if (oldForm) oldForm.remove();
+
+  document.body.insertAdjacentHTML("beforeend", formHtml);
+
+  document.getElementById("createTask").onclick = () => {
+    const name = document.getElementById("newName").value.trim();
+    const status = document.getElementById("newStatus").value;
+
+    if (name !== "") {
+      const newTask = {
+        id: tasks.length ? tasks[tasks.length - 1].id + 1 : 1,
+        name: name,
+        Taskstatus: status
+      };
+      tasks.push(newTask);
+      document.getElementById("addForm").remove();
+      renderTasks();
+    } else {
+      alert("Le nom de la tâche est obligatoire !");
+    }
+  };
+
+  document.getElementById("cancelAdd").onclick = () => {
+    document.getElementById("addForm").remove();
+  };
+}
+
+function deleteTask(id) {
+  const task = tasks.find(t => t.id === id);
+  if (confirm(`Voulez-vous vraiment supprimer la tâche "${task.name}" ?`)) {
+    tasks = tasks.filter(t => t.id !== id);
+    renderTasks();
+  }
+}
+
+    afficherTaches();
+
+
+
+    
+
+  </script>
+</body>
+</html>
